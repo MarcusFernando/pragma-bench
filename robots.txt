@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marcusfernando.github.io/pragma-bench/sitemap-index.xml
