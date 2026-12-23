@@ -1,5 +1,87 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Artigos · Pragma Bench</title><meta name="description" content="Todos os artigos do Pragma Bench, do mais novo ao mais antigo."><meta name="robots" content="index, follow"><meta name="theme-color" content="#0d1310"><link rel="canonical" href="https://marcusfernando.github.io/pragma-bench/blog/"><link rel="icon" href="/pragma-bench/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/pragma-bench/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/pragma-bench/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="Pragma Bench" href="/pragma-bench/rss.xml"><link rel="preload" href="/pragma-bench/fontes/JetBrainsMono-ExtraBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pragma-bench/fontes/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin><style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Artigos · Pragma Bench</title><meta name="description" content="Todos os artigos do Pragma Bench, do mais novo ao mais antigo."><meta name="robots" content="index, follow"><meta name="theme-color" content="#e9eae2"><link rel="canonical" href="https://marcusfernando.github.io/pragma-bench/blog/"><link rel="icon" href="/pragma-bench/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/pragma-bench/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/pragma-bench/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="Pragma Bench" href="/pragma-bench/rss.xml"><link rel="preload" href="/pragma-bench/fontes/Archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pragma-bench/fontes/Literata.woff2" as="font" type="font/woff2" crossorigin><style>
+@font-face{font-family:Archivo;src:url('/pragma-bench/fontes/Archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Literata;src:url('/pragma-bench/fontes/Literata.woff2') format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Literata;src:url('/pragma-bench/fontes/Literata-Italico.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('/pragma-bench/fontes/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('/pragma-bench/fontes/JetBrainsMono-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('/pragma-bench/fontes/SpaceGrotesk.ttf') format('truetype');font-weight:300 700;font-display:swap}
-</style><meta property="og:type" content="website"><meta property="og:site_name" content="Pragma Bench"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Artigos · Pragma Bench"><meta property="og:description" content="Todos os artigos do Pragma Bench, do mais novo ao mais antigo."><meta property="og:url" content="https://marcusfernando.github.io/pragma-bench/blog/"><meta property="og:image" content="https://marcusfernando.github.io/pragma-bench/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pragma Bench"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/pragma-bench/_astro/Base.DtiaZeBc.css"></head><body><a class="pular" href="#conteudo">Ir para o texto</a><header class="topo faixa"><a class="marca" href="/pragma-bench/" aria-label="Pragma Bench, início"><b>#pragma</b> bench<i></i></a><nav aria-label="Principal"><a href="/pragma-bench/blog/" aria-current="page">Artigos</a><a href="/pragma-bench/sobre/">Sobre</a><a href="/pragma-bench/contato/">Contato</a></nav></header><main id="conteudo"><section class="titulo faixa"><h1>Artigos</h1></section><section class="faixa miolo"><ul class="lista larga"><li><a href="/pragma-bench/blog/doze-tentativas-nenhum-trabalho/">Doze tentativas, nenhum trabalho: dois tropeços medidos num dia de agentes</a><span>Um limite de uma sessão derrubou 12 execuções. O trabalho saiu por outro caminho em 148 segundos e esperou mais de seis horas até alguém fechar o card. No mesmo dia, 28 avisos de segurança no npm.</span><span class="miudo">22 de dezembro de 2026 · 7 min de leitura</span></li></ul></section></main><footer class="rodape faixa"><p>// medir antes de afirmar</p><nav aria-label="Rodapé"><a href="/pragma-bench/privacidade/">Privacidade</a><a href="/pragma-bench/rss.xml">RSS</a></nav></footer></body></html>
+</style><meta property="og:type" content="website"><meta property="og:site_name" content="Pragma Bench"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Artigos · Pragma Bench"><meta property="og:description" content="Todos os artigos do Pragma Bench, do mais novo ao mais antigo."><meta property="og:url" content="https://marcusfernando.github.io/pragma-bench/blog/"><meta property="og:image" content="https://marcusfernando.github.io/pragma-bench/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pragma Bench"><meta name="twitter:card" content="summary_large_image"><script data-luz-da-hora>
+/* a página é clara ou escura conforme o sol em Brasília agora; a escolha de quem lê vale até fechar a aba */
+(()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value])),r=Math.PI/180;
+const dia=Math.round((Date.UTC(p.year,p.month-1,p.day)-Date.UTC(p.year,0,0))/864e5),agora=p.hour%24*60+p.minute,B=2*Math.PI*(dia-81)/364,la=-15.79*r,de=-23.44*r*Math.cos(2*Math.PI*(dia+10)/365),eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+const noite=m=>Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos((m/60+(4*(-47.88+45)+eq)/60-12)*15*r)<=.055;
+let g=null;try{g=sessionStorage.getItem('hora')}catch{}const u=new URLSearchParams(location.search).get('hora'),min=+(u??g??agora);document.documentElement.dataset.luz=noite(min)?'noite':'dia';window.Luz={dia,agora:u===null?agora:+u,min,noite}})();
+</script><script defer src="/pragma-bench/cena/bancada.js"></script><script defer src="/pragma-bench/cena/cenas.js"></script><script defer src="/pragma-bench/cena/palco.js"></script><link rel="stylesheet" href="/pragma-bench/_astro/Base.CPrkEFpm.css"></head><body><a class="pular" href="#conteudo">Ir para o texto</a><header class="topo"><a class="marca" href="/pragma-bench/" aria-label="Pragma Bench, início">#pragma bench<i></i></a><nav aria-label="Principal"><a href="/pragma-bench/blog/" aria-current="page">Artigos</a><a href="/pragma-bench/sobre/">Sobre</a><a href="/pragma-bench/contato/">Contato</a><button type="button" class="luz" hidden></button></nav></header><main id="conteudo"><section class="pagina"><h1>Artigos</h1><ul class="lista"><li><div class="placa" data-cena="vaga" data-avesso aria-hidden="true"><div class="bancada"><canvas></canvas></div></div><div><h2><a href="/pragma-bench/blog/doze-tentativas-nenhum-trabalho/">Doze tentativas, nenhum trabalho</a></h2><p class="sub">Dois tropeços medidos num dia de agentes</p><p class="resumo">Um limite de uma sessão derrubou 12 execuções. O trabalho saiu por outro caminho em 148 segundos e esperou mais de seis horas até alguém fechar a tarefa. No mesmo dia, 28 avisos de segurança no npm.</p><p class="meta"><a class="ler" href="/pragma-bench/blog/doze-tentativas-nenhum-trabalho/" tabindex="-1" aria-hidden="true">Ler o artigo, 7 min</a> <span>22 de dezembro de 2026</span></p></div><div class="numeros"><h3>Os números deste artigo. Cada um abre o registro de onde saiu.</h3><ul><li><button type="button" class="prova" popovertarget="n-doze-tentati-quedas">12 quedas</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-subagente">148 segundos</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-espera">6 horas e 18 minutos</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-recusas">612 recusas por falta de vaga</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-avisos">28 avisos em 8 pacotes</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-hoje">4 pacotes, 13 dias depois</button></li></ul></div><div popover class="registro" id="n-doze-tentati-quedas">
+<p class="anda"><span><b>Registro</b> 1 de 6</span><button type="button" data-vai="anterior" disabled>anterior</button><button type="button" data-vai="próximo" popovertarget="n-doze-tentati-subagente">próximo</button></p>
+<h3>12 quedas</h3>
+<p>Tabela de execuções do quadro, filtrada por este card, em 9 de dezembro. Horário de Brasília. Número do processo omitido.</p>
+<pre>09:41:29  62 s  crashed  not alive
+09:42:31  63 s  crashed  not alive
+09:43:34  63 s  crashed  not alive
+09:44:37  63 s  crashed  not alive
+09:45:40  62 s  crashed  not alive
+09:46:42  62 s  crashed  exited with code 1
+10:03:21  62 s  crashed  not alive
+10:04:23  63 s  crashed  not alive
+10:05:26  61 s  crashed  not alive
+10:06:27  61 s  crashed  not alive
+10:07:28  61 s  crashed  exited with code 1
+10:08:29  61 s  crashed  not alive</pre>
+<p class="conta">6 no primeiro lote + 6 no segundo = <b>12 quedas</b></p>
+<button type="button" popovertarget="n-doze-tentati-quedas" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-doze-tentati-subagente">
+<p class="anda"><span><b>Registro</b> 2 de 6</span><button type="button" data-vai="anterior" popovertarget="n-doze-tentati-quedas">anterior</button><button type="button" data-vai="próximo" popovertarget="n-doze-tentati-espera">próximo</button></p>
+<h3>148 segundos</h3>
+<p>Transcrição do subagente, em horário de Brasília. A conta vai da linha de início à de fim.</p>
+<pre>10:16:45  started
+10:19:13  end  status=<mark>completed</mark></pre>
+<p class="conta">10:19:13 − 10:16:45 = 2 min 28 s = <b>148 segundos</b></p>
+<button type="button" popovertarget="n-doze-tentati-subagente" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-doze-tentati-espera">
+<p class="anda"><span><b>Registro</b> 3 de 6</span><button type="button" data-vai="anterior" popovertarget="n-doze-tentati-subagente">anterior</button><button type="button" data-vai="próximo" popovertarget="n-doze-tentati-recusas">próximo</button></p>
+<h3>6 horas e 18 minutos</h3>
+<p>Log do Hermes, o programa que executa os agentes (o relógio dele marca 4 horas a mais), e banco do quadro de tarefas. Nome da conversa omitido.</p>
+<pre>2026-12-09 14:19:15 INFO gateway.run: Async delegation completion
+  persisting delivery row for api_server session [...] (<mark>no wake turn</mark>)
+&#10;14:19:15 no log são 10:19:15 em Brasília
+&#10;10:19:15  resultado chega à conversa
+16:37:27  card concluído</pre>
+<p class="conta">16:37:27 − 10:19:15 = <b>6 h 18 min 12 s</b></p>
+<button type="button" popovertarget="n-doze-tentati-espera" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-doze-tentati-recusas">
+<p class="anda"><span><b>Registro</b> 4 de 6</span><button type="button" data-vai="anterior" popovertarget="n-doze-tentati-espera">anterior</button><button type="button" data-vai="próximo" popovertarget="n-doze-tentati-avisos">próximo</button></p>
+<h3>612 recusas por falta de vaga</h3>
+<p>Eventos <code>session_limited</code> no banco do quadro, da primeira ocorrência até 22 de dezembro às 14h.</p>
+<pre>primeira   14/12 15:43:04 (partiu às 15:42:03)
+total      612 recusas em 19 cards
+&#10;por dia    14/12  266
+           15/12   13
+           18/12   21
+           19/12    1
+           21/12   22
+           22/12  289  até as 14h
+&#10;refused by the active-session limit (max_concurrent_sessions)
+  requeued without counting a failure</pre>
+<p class="conta">266 + 13 + 21 + 1 + 22 + 289 = <b>612 recusas</b></p>
+<button type="button" popovertarget="n-doze-tentati-recusas" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-doze-tentati-avisos">
+<p class="anda"><span><b>Registro</b> 5 de 6</span><button type="button" data-vai="anterior" popovertarget="n-doze-tentati-recusas">anterior</button><button type="button" data-vai="próximo" popovertarget="n-doze-tentati-hoje">próximo</button></p>
+<h3>28 avisos em 8 pacotes</h3>
+<p>Saída do <code>npm audit</code> de 9 de dezembro, antes da correção.</p>
+<pre>undici         high      8
+devalue        high      7
+vite           high      6
+astro          moderate  3
+sharp          high      1
+smol-toml      moderate  1
+source-map-js  high      1
+zod            high      1</pre>
+<p class="conta">8 + 7 + 6 + 3 + 1 + 1 + 1 + 1 = <b>28 avisos</b></p>
+<button type="button" popovertarget="n-doze-tentati-avisos" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-doze-tentati-hoje">
+<p class="anda"><span><b>Registro</b> 6 de 6</span><button type="button" data-vai="anterior" popovertarget="n-doze-tentati-avisos">anterior</button><button type="button" data-vai="próximo" disabled>próximo</button></p>
+<h3>4 pacotes, 13 dias depois</h3>
+<p>A mesma consulta em 22 de dezembro às 14h41, com as mesmas 287 versões instaladas. Cada pacote herda o aviso do anterior.</p>
+<pre>css-what &gt; css-select &gt; svgo &gt; astro
+&#10;4 moderate severity vulnerabilities</pre>
+<button type="button" popovertarget="n-doze-tentati-hoje" popovertargetaction="hide">fechar</button>
+</div></li></ul></section></main><footer class="rodape escuro"><p class="lema">Medir antes de afirmar.</p><div><p class="colofao">Os desenhos são feitos na hora, no seu navegador, com o sol na posição em que está ou estava em Brasília. Sem anúncio, sem rastreador e sem código de terceiros.</p><nav aria-label="Rodapé"><a href="/pragma-bench/blog/">Artigos</a><a href="/pragma-bench/sobre/">Sobre</a><a href="/pragma-bench/contato/">Contato</a><a href="/pragma-bench/privacidade/">Privacidade</a><a href="/pragma-bench/rss.xml">RSS</a></nav></div></footer></body></html>

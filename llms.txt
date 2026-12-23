@@ -3,7 +3,7 @@
 > Diário de construção do ECO, um sistema pessoal de agentes de IA. O que deu errado, com os números.
 
 ## Artigos
-- [Doze tentativas, nenhum trabalho: dois tropeços medidos num dia de agentes](https://marcusfernando.github.io/pragma-bench/blog/doze-tentativas-nenhum-trabalho/): Um limite de uma sessão derrubou 12 execuções. O trabalho saiu por outro caminho em 148 segundos e esperou mais de seis horas até alguém fechar o card. No mesmo dia, 28 avisos de segurança no npm.
+- [Doze tentativas, nenhum trabalho: dois tropeços medidos num dia de agentes](https://marcusfernando.github.io/pragma-bench/blog/doze-tentativas-nenhum-trabalho/): Um limite de uma sessão derrubou 12 execuções. O trabalho saiu por outro caminho em 148 segundos e esperou mais de seis horas até alguém fechar a tarefa. No mesmo dia, 28 avisos de segurança no npm.
 
 ## Sobre
 - [Sobre](https://marcusfernando.github.io/pragma-bench/sobre/)
