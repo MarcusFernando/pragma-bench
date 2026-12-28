@@ -71,7 +71,8 @@ vec3 filtroJarra(vec3 p, vec3 l){
 }
 /* a janela da sala: o sol entra por ela e deixa no tampo um retângulo deitado, com a cruz do caixilho */
 float janela(vec3 p, vec3 l){
-  if(uE[14]<=0.) return 1.; float t = (uE[19]-p.x)/l.x; if(t<0.) return 0.; vec2 v = vec2(p.z+l.z*t, p.y+l.y*t), a = vec2(uE[15],uE[17]), b = vec2(uE[16],uE[18]), q = (v-a)/(b-a); if(q.x<0.||q.x>1.||q.y<0.||q.y>1.) return 0.;
+  if(uE[14]<=0.) return 1.; if(uE[26]<=0. && uE[31]!=0. && p.x<uE[31]) return 0.;   /* no cartaz a luz nunca passa por trás do título, nem na chegada */
+  float t = (uE[19]-p.x)/l.x; if(t<0.) return 0.; vec2 v = vec2(p.z+l.z*t, p.y+l.y*t), a = vec2(uE[15],uE[17]), b = vec2(uE[16],uE[18]), q = (v-a)/(b-a); if(q.x<0.||q.x>1.||q.y<0.||q.y>1.) return 0.;
   vec2 n = vec2(uE[20],uE[21]), k = floor(q*n+.5), d = abs(q-k/n)*abs(b-a); return (k.x>.5 && k.x<n.x-.5 && d.x<uE[22]) || (k.y>.5 && k.y<n.y-.5 && d.y<uE[23]) ? 0. : 1.; }
 void main(){
   vec2 g = vec2(gl_FragCoord.x, uTam.y-gl_FragCoord.y), q = (g-uCentro)/uEsc; q.y = -q.y;
@@ -168,7 +169,7 @@ const cartaz = {
     const solta = mede(t, .72, 1); e[8] = gx-.02; e[9] = BICO-.1-.36*solta*solta; e[10] = gz; e[11] = .1*Math.min(1, solta*2.5+.25);
     /* a janela fica parada na parede: quem anda é o sol */
     const L17 = sol(DIA, HORA), y = (x) => (this.parede-x)/L17[0]*L17[1]; e[14] = 1; e[15] = this.luz[0]; e[16] = this.luz[1]; e[17] = Math.max(-1, y(this.luz[2])); e[18] = y(this.luz[3]); e[19] = this.parede;
-    [e[20], e[21], e[22], e[23]] = this.caixilho || (this.larga ? [2, 2, .16, .07] : [2, 2, .15, .06]); e[24] = q.cssW/this.esc-this.parede; e[25] = .38; q.sujo = true;
+    [e[20], e[21], e[22], e[23]] = this.caixilho || (this.larga ? [2, 2, .16, .07] : [2, 2, .15, .06]); e[24] = q.cssW/this.esc-this.parede; e[25] = .38; if (this.larga) e[31] = this.luz[2]-.03; q.sujo = true;
   }
 };
 /* ------------------------------------------------------------ a semana: uma prateleira por dia, cada copo na hora em que a janela abriu, e a jarra acabando junto */
