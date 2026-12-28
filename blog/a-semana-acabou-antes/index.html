@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A semana acabou e nenhuma janela de 5 horas encheu · Pragma Bench</title><meta name="description" content="Lemos o medidor da nossa assinatura do Claude a cada meia hora, de agosto a dezembro. Uma janela cheia custava 9% da semana e passou a custar 13%."><meta name="robots" content="index, follow"><meta name="theme-color" content="#e9eae2"><link rel="canonical" href="https://marcusfernando.github.io/pragma-bench/blog/a-semana-acabou-antes/"><link rel="icon" href="/pragma-bench/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/pragma-bench/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/pragma-bench/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="Pragma Bench" href="/pragma-bench/rss.xml"><link rel="preload" href="/pragma-bench/fontes/Archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/pragma-bench/fontes/Literata.woff2" as="font" type="font/woff2" crossorigin><style>
+@font-face{font-family:Archivo;src:url('/pragma-bench/fontes/Archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Literata;src:url('/pragma-bench/fontes/Literata.woff2') format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Literata;src:url('/pragma-bench/fontes/Literata-Italico.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('/pragma-bench/fontes/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('/pragma-bench/fontes/JetBrainsMono-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+</style><meta property="og:type" content="article"><meta property="og:site_name" content="Pragma Bench"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="A semana acabou e nenhuma janela de 5 horas encheu · Pragma Bench"><meta property="og:description" content="Lemos o medidor da nossa assinatura do Claude a cada meia hora, de agosto a dezembro. Uma janela cheia custava 9% da semana e passou a custar 13%."><meta property="og:url" content="https://marcusfernando.github.io/pragma-bench/blog/a-semana-acabou-antes/"><meta property="og:image" content="https://marcusfernando.github.io/pragma-bench/img/og-a-semana-acabou-antes.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Desenho: 27 copos numa mesa escura, cada um com o nível de verde que uma janela de cinco horas alcançou. A leitura mais alta para em 78% e nenhum chega à borda. Uma jarra virada solta a última gota. A luz das cinco da tarde entra por uma janela e joga na mesa o rastro verde de cada copo."><meta name="twitter:card" content="summary_large_image"><script data-luz-da-hora>
+/* a página é clara ou escura conforme o sol em Brasília agora; a escolha de quem lê vale até fechar a aba */
+(()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value])),r=Math.PI/180;
+const dia=Math.round((Date.UTC(p.year,p.month-1,p.day)-Date.UTC(p.year,0,0))/864e5),agora=p.hour%24*60+p.minute,B=2*Math.PI*(dia-81)/364,la=-15.79*r,de=-23.44*r*Math.cos(2*Math.PI*(dia+10)/365),eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+const noite=m=>Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos((m/60+(4*(-47.88+45)+eq)/60-12)*15*r)<=.055;
+let g=null;try{g=sessionStorage.getItem('hora')}catch{}const u=new URLSearchParams(location.search).get('hora'),min=+(u??g??agora);document.documentElement.dataset.luz=noite(min)?'noite':'dia';window.Luz={dia,agora:u===null?agora:+u,min,noite}})();
+</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A semana acabou e nenhuma janela de 5 horas encheu","description":"Lemos o medidor da nossa assinatura do Claude a cada meia hora, de agosto a dezembro. Uma janela cheia custava 9% da semana e passou a custar 13%.","inLanguage":"pt-BR","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Pragma Bench"},"publisher":{"@type":"Organization","name":"Pragma Bench"},"image":"https://marcusfernando.github.io/pragma-bench/img/og-a-semana-acabou-antes.png","mainEntityOfPage":"https://marcusfernando.github.io/pragma-bench/blog/a-semana-acabou-antes/"}</script><script defer src="/pragma-bench/cena/bancada.js"></script><script defer src="/pragma-bench/cena/cenas.js"></script><script defer src="/pragma-bench/cena/semana.js"></script><script defer src="/pragma-bench/cena/copos.js"></script><script defer src="/pragma-bench/cena/palco.js"></script><link rel="stylesheet" href="/pragma-bench/_astro/Base.BMHobg7X.css"></head><body class="artigo"><a class="pular" href="#conteudo">Ir para o texto</a><header class="topo"><a class="marca" href="/pragma-bench/" aria-label="Pragma Bench, início">#pragma bench<i></i></a><nav aria-label="Principal"><a href="/pragma-bench/blog/" aria-current="page">Artigos</a><a href="/pragma-bench/sobre/">Sobre</a><a href="/pragma-bench/contato/">Contato</a><button type="button" class="luz" hidden></button></nav></header><main id="conteudo"><article><header class="cartaz escuro" data-cena="copos"><div class="bancada" role="img" aria-label="Desenho: 27 copos numa mesa escura, cada um com o nível de verde que uma janela de cinco horas alcançou. A leitura mais alta para em 78% e nenhum chega à borda. Uma jarra virada solta a última gota. A luz das cinco da tarde entra por uma janela e joga na mesa o rastro verde de cada copo."><canvas data-fixa="/pragma-bench/img/cartaz-a-semana-acabou-antes.png"></canvas><noscript><img src="/pragma-bench/img/cartaz-a-semana-acabou-antes.png" alt=""></noscript></div><div><h1 class="longo"><span>A semana acabou</span> <span>e nenhuma janela</span> <span>de 5 horas encheu</span></h1><p class="meta">28 de dezembro de 2026 · 4 min de leitura</p></div></header><div class="texto"><div class="entrada"><p class="chamada">Lemos o medidor da nossa assinatura do Claude a cada meia hora, de agosto a dezembro. Uma janela cheia custava 9% da semana e passou a custar 13%.</p><nav class="indice" aria-label="Neste artigo"><ol><li><a href="#quanto-da-semana-cabe-numa-janela">Quanto da semana cabe numa janela</a></li><li><a href="#o-que-não-sabemos">O que não sabemos</a></li><li><a href="#o-que-fazer-com-isso">O que fazer com isso</a></li><li><a href="#como-medimos">Como medimos</a></li></ol></nav></div><div class="abertura">
+<p>A nossa assinatura do Claude tem dois limites. Um vale por uma janela de cinco horas, que começa na primeira mensagem. O outro vale pela semana inteira. O primeiro aparece mais, porque é o que interrompe o trabalho no meio da tarde. Fomos medir qual dos dois segura a gente de verdade.</p>
+<p>Na semana que fechou em 25 de dezembro, o medidor semanal apareceu em <button type="button" class="prova" popovertarget="r-cem">100%</button> às 17h de sexta, no horário de Brasília, três horas antes de renovar. Aquela semana passou por <button type="button" class="prova" popovertarget="r-semana">27 janelas</button> de cinco horas. A leitura mais alta em todas elas foi <strong>78%</strong>. O limite que interrompe a tarde não chegou perto de travar, e o outro acabou.</p>
+<p>Nos desenhos, a jarra é a semana e cada copo é uma janela de cinco horas. O verde no copo é quanto da janela foi usado. Todo número sublinhado de verde abre o registro de onde ele saiu.</p>
+</div>
+<figure class="placa semana" data-cena="semana" role="img" aria-label="Desenho: oito prateleiras, uma por dia, de sexta 18 a sexta 25 de dezembro. Cada copo está na hora em que uma janela de cinco horas abriu, cheio até a leitura mais alta dela. O mais cheio é o primeiro, com 78%, e nenhum chega à borda. Ao lado, a jarra da semana está vazia: o medidor marcou 100% às 17h do dia 25. A lista das 27 janelas está no registro."><div class="bancada"><canvas data-fixa="/pragma-bench/img/semana.png" data-estreita="/pragma-bench/img/semana-estreita.png"></canvas><noscript><picture><source media="(max-width:999px)" srcset="/pragma-bench/img/semana-estreita.png" /><img src="/pragma-bench/img/semana.png" alt="" /></picture></noscript></div><div class="rotulos" aria-hidden="true"></div><p class="visor" aria-hidden="true"><b>100%</b><span>da semana, às 17h de sexta, 25 de dezembro</span><span class="dica">Cada copo é uma janela. <span class="pede"><i class="mouse">Aponte</i><i class="dedo">Toque</i> um e veja o dia e a hora.</span></span></p></figure>
+<section class="cena" data-cena="conta">
+<div class="quadro" aria-hidden="true"><div class="bancada"><canvas></canvas></div><div class="rotulos"></div><p class="visor"><b></b><span></span></p></div>
+<div class="passos">
+<h2 id="quanto-da-semana-cabe-numa-janela">Quanto da semana cabe numa janela</h2>
+<div class="passo">
+<p>Um programa nosso lê os dois medidores a cada meia hora, quando a leitura funciona, e guarda o resultado. Entre 28 de agosto e 25 de dezembro, são <button type="button" class="prova" popovertarget="r-leituras">1.318 leituras</button> feitas com uma janela aberta, em 235 janelas.</p>
+</div>
+<div class="passo">
+<p>A conta é simples. Se numa janela o medidor de cinco horas subiu 67 pontos e o da semana subiu 9, uma janela cheia custaria 13,4% da semana.</p>
+<div class="quadro solto" aria-hidden="true"><div class="bancada"><canvas></canvas></div><div class="rotulos"></div><p class="visor"><b></b><span></span></p></div>
+</div>
+<div class="passo">
+<p>Fizemos isso com as 89 janelas em que o medidor subiu 20 pontos ou mais, somando tudo por período:</p>
+<table>
+<thead><tr><th scope="col">Período</th><th scope="col"><span>Janelas</span> <span>na conta</span></th><th scope="col"><span>Uma janela</span> <span>cheia custa</span></th><th scope="col"><span>Cabem</span> <span>na semana</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span>28 de agosto</span> <span>a 16 de setembro</span></th><td>18</td><td>9,1%</td><td><button type="button" class="prova" popovertarget="r-epocas">10,9</button></td></tr>
+<tr><th scope="row"><span>31 de outubro</span> <span>a 27 de novembro</span></th><td>31</td><td>10,4%</td><td><button type="button" class="prova" popovertarget="r-epocas">9,7</button></td></tr>
+<tr><th scope="row"><span>27 de novembro</span> <span>a 25 de dezembro</span></th><td>40</td><td>13,0%</td><td><button type="button" class="prova" popovertarget="r-epocas">7,7</button></td></tr>
+</tbody>
+</table>
+<p>No começo, a semana aguentava quase onze janelas cheias. Nas últimas quatro semanas, menos de oito. Uma semana tem espaço para mais de trinta janelas seguidas. No nosso ritmo de agora, encher oito já gasta tudo.</p>
+<div class="quadro solto alto" aria-hidden="true"><div class="bancada"><canvas></canvas></div><div class="rotulos"></div><p class="visor"><b></b><span></span></p></div>
+</div>
+<div class="passo">
+<p>O intervalo entre a primeira linha e a segunda ficou de fora. Usamos pouco o Claude do fim de setembro até 14 de outubro, e de 15 a 30 de outubro o nosso programa não gravou nada.</p>
+</div>
+</div>
+</section>
+<h2 id="o-que-não-sabemos">O que não sabemos</h2>
+<div class="medida duvidas">
+<div>
+<p><strong>Por que mudou.</strong> Os nossos registros guardam a porcentagem, e não o tamanho do limite. A semana pode ter encolhido, a janela pode ter crescido, ou o nosso uso mudou de um jeito que pesa diferente nos dois medidores. A <a href="https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits">Anthropic diz</a> que o consumo depende do modelo, do nível de esforço (o quanto ele pensa antes de responder), dos recursos usados e do tamanho da conversa, e que pode ajustar os limites. Também não gravamos qual era o plano em cada leitura.</p>
+</div>
+<div>
+<p><strong>O valor exato de uma janela.</strong> O medidor só mostra números inteiros, então uma janela sozinha engana: nas últimas quatro semanas, elas deram <button type="button" class="prova" popovertarget="r-faixa">de 9,5% a 15,4%</button>. A soma das 40 é mais firme do que qualquer uma delas.</p>
+<p><strong>Se com você é igual.</strong> Isto é uma conta só, com o nosso jeito de usar.</p>
+</div>
+</div>
+<div class="duo">
+<div>
+<h2 id="o-que-fazer-com-isso">O que fazer com isso</h2>
+<ol>
+<li><strong>Olhe a semana primeiro.</strong> Janela que zera a cada cinco horas dá a sensação de cota nova. Ela não é nova: sai da mesma semana.</li>
+<li><strong>Faça a sua conta.</strong> Anote os dois medidores no começo e no fim de uma janela puxada. Repita em algumas janelas. Some tudo o que a semana subiu e divida pela soma do que as janelas subiram.</li>
+<li><strong>Divida a semana antes de começar.</strong> Com janela a 13%, uma cheia por dia dá 91%. É quase o orçamento inteiro.</li>
+<li><strong>Guarde uma folga para o último dia.</strong> A nossa acabou numa sexta à tarde.</li>
+</ol>
+</div>
+<figure class="placa folga escuro" data-cena="folga" role="img" aria-label="Desenho: numa sala escura, a luz entra dividida em oito faixas. Em sete delas há um copo cheio até a borda, um por dia da semana, e juntos eles gastam 91% da semana. Na última faixa está a jarra, com um resto no fundo: a folga."><div class="bancada"><canvas data-fixa="/pragma-bench/img/folga.png"></canvas><noscript><img src="/pragma-bench/img/folga.png" alt="" /></noscript></div><div class="rotulos" aria-hidden="true"></div><p class="visor" aria-hidden="true"><b>91%</b><span>da semana, com uma janela cheia por dia</span><span class="dica">O que sobra na jarra é a folga.</span></p></figure>
+</div>
+<h2 id="como-medimos">Como medimos</h2>
+<div class="medida">
+<div>
+<p>As leituras são do próprio medidor da assinatura. Juntamos as leituras de cada janela pelo horário em que ela renova, com dez minutos de tolerância. O custo é a soma do que a semana subiu dividida pela soma do que a janela subiu. Quando o medidor semanal zerou antes da hora, o que aconteceu em 1º e em 4 de setembro, só contamos o que subiu dentro de cada janela. O que foi gasto antes da primeira leitura e depois da última leitura de cada janela fica de fora.</p>
+<p>O texto foi escrito com ajuda do Claude, que é o próprio assunto medido. O Gemini, do Google, refez as contas a partir dos registros e apontou erros de período e de contagem na primeira versão. Corrigimos todos.</p>
+</div>
+<nav class="registros" aria-label="Registros deste artigo"><h3>Os registros, um por um</h3><ul><li><button type="button" popovertarget="r-semana"><span>27 janelas numa semana</span></button></li><li><button type="button" popovertarget="r-cem"><span>100% às 17h de sexta</span></button></li><li><button type="button" popovertarget="r-leituras"><span>1.318 leituras</span></button></li><li><button type="button" popovertarget="r-epocas"><span>10,9, depois 9,7, depois 7,7</span></button></li><li><button type="button" popovertarget="r-faixa"><span>De 9,5% a 15,4%</span></button></li></ul></nav>
+</div>
+<div popover class="registro" id="r-semana">
+<p class="anda"><span><b>Registro</b> 1 de 5</span><button type="button" data-vai="anterior" disabled>anterior</button><button type="button" data-vai="próximo" popovertarget="r-cem">próximo</button></p>
+<h3>27 janelas numa semana</h3>
+<p>O nosso registro do medidor da assinatura, na semana que renovou em 25 de dezembro às 20h. De cada janela, a leitura mais alta e quanto a semana marcava na última. Horário de Brasília.</p>
+<pre>abriu às      janela  semana
+18/12 17:10    <mark>78%</mark>      9%
+18/12 22:10    68%     18%
+19/12 07:00    13%     20%
+19/12 15:10     5%     20%
+20/12 02:10     0%     20%
+20/12 07:10     4%     21%
+21/12 02:10     0%     21%
+21/12 07:10    46%     27%
+21/12 12:10    17%     30%
+21/12 17:20     5%     30%
+21/12 22:40     1%     30%
+22/12 07:00    18%     33%
+22/12 12:00    24%     36%
+22/12 17:00    32%     41%
+22/12 22:00    43%     47%
+23/12 03:00    32%     51%
+23/12 08:00    32%     56%
+23/12 13:00    45%     62%
+23/12 18:00    40%     68%
+24/12 02:10     0%     68%
+24/12 07:10    60%     76%
+24/12 12:10    43%     82%
+24/12 17:10    77%     92%
+24/12 22:10    27%     96%
+25/12 03:10    15%     98%
+25/12 09:00    16%     99%
+25/12 14:00     9%    100%</pre>
+<p class="conta">a mais alta das 27 = <b>78%</b></p>
+<button type="button" popovertarget="r-semana" popovertargetaction="hide">fechar</button>
+</div>
+<div popover class="registro" id="r-cem">
+<p class="anda"><span><b>Registro</b> 2 de 5</span><button type="button" data-vai="anterior" popovertarget="r-semana">anterior</button><button type="button" data-vai="próximo" popovertarget="r-leituras">próximo</button></p>
+<h3>100% às 17h de sexta</h3>
+<p>As leituras em volta da primeira que marcou 100%. O programa lê a cada meia hora, então o limite pode ter batido entre uma leitura e outra.</p>
+<pre>lido às       janela  semana
+25/12 14:30     3%     99%
+25/12 15:00     5%     99%
+25/12 15:30     6%     99%
+25/12 16:30     7%     99%
+25/12 17:00     9%    <mark>100%</mark>
+25/12 17:30     9%    100%
+25/12 18:30     9%    100%</pre>
+<p class="conta">primeira leitura em 100%: <b>25/12 17:00</b></p>
+<button type="button" popovertarget="r-cem" popovertargetaction="hide">fechar</button>
+</div>
+<div popover class="registro" id="r-leituras">
+<p class="anda"><span><b>Registro</b> 3 de 5</span><button type="button" data-vai="anterior" popovertarget="r-cem">anterior</button><button type="button" data-vai="próximo" popovertarget="r-epocas">próximo</button></p>
+<h3>1.318 leituras</h3>
+<p>Só as leituras feitas com uma janela aberta, em que os dois medidores vieram com número. Cada janela conta no mês em que renovou. Agosto começa no dia 28 e dezembro para no dia 25, às 20h.</p>
+<pre>                 leituras  janelas
+agosto desde 28        40        9
+setembro              148       53
+outubro                62       27
+novembro              422       67
+dezembro até 25       646       79</pre>
+<p class="conta">40 + 148 + 62 + 422 + 646 = <b>1.318 leituras</b><br>9 + 53 + 27 + 67 + 79 = <b>235 janelas</b></p>
+<button type="button" popovertarget="r-leituras" popovertargetaction="hide">fechar</button>
+</div>
+<div popover class="registro" id="r-epocas">
+<p class="anda"><span><b>Registro</b> 4 de 5</span><button type="button" data-vai="anterior" popovertarget="r-leituras">anterior</button><button type="button" data-vai="próximo" popovertarget="r-faixa">próximo</button></p>
+<h3>10,9, depois 9,7, depois 7,7</h3>
+<p>Só as janelas em que o medidor subiu 20 pontos ou mais. Somamos, por período, quantos pontos elas subiram e quantos pontos a semana subiu junto. Cada período vai da abertura da primeira janela da conta ao fim da última.</p>
+<pre>período        janelas  subiram  semana
+28/08 a 16/09       18    1.127     103
+31/10 a 27/11       31    1.245     129
+27/11 a 25/12       40    1.835     238</pre>
+<p class="conta">28/08 a 16/09: 103 ÷ 1.127 = <b>9,1%</b>; 1.127 ÷ 103 = <b>10,9</b><br>31/10 a 27/11: 129 ÷ 1.245 = <b>10,4%</b>; 1.245 ÷ 129 = <b>9,7</b><br>27/11 a 25/12: 238 ÷ 1.835 = <b>13,0%</b>; 1.835 ÷ 238 = <b>7,7</b></p>
+<button type="button" popovertarget="r-epocas" popovertargetaction="hide">fechar</button>
+</div>
+<div popover class="registro" id="r-faixa">
+<p class="anda"><span><b>Registro</b> 5 de 5</span><button type="button" data-vai="anterior" popovertarget="r-epocas">anterior</button><button type="button" data-vai="próximo" disabled>próximo</button></p>
+<h3>De 9,5% a 15,4%</h3>
+<p>As 40 janelas de 27 de novembro a 25 de dezembro, uma por uma e em ordem: o que a semana subiu dividido pelo que a janela subiu, em %.</p>
+<pre> <mark>9,5</mark>  10,3  10,8  11,1  11,1  11,4  11,4  11,6
+11,8  12,1  12,2  12,2  12,5  12,5  12,5  12,7
+12,9  13,2  13,2  13,3  13,3  13,3  13,4  13,6
+13,6  13,6  13,8  13,8  13,8  13,9  13,9  14,3
+14,8  14,8  14,8  14,8  14,8  15,0  15,0  <mark>15,4</mark></pre>
+<p class="conta">a mais barata <b>9,5%</b>, a mais cara <b>15,4%</b>, a soma das 40 dá <b>13,0%</b></p>
+<button type="button" popovertarget="r-faixa" popovertargetaction="hide">fechar</button>
+</div>
+</div><p class="correcao">Achou um número errado? <a href="https://github.com/MarcusFernando/pragma-bench/issues">Abra uma correção no GitHub</a>.</p></article></main><footer class="rodape escuro"><p class="lema">Medir antes de afirmar.</p><div><p class="colofao">Os desenhos são feitos na hora, no seu navegador, com o sol na posição em que está ou estava em Brasília. Sem anúncio, sem rastreador e sem código de terceiros.</p><nav aria-label="Rodapé"><a href="/pragma-bench/blog/">Artigos</a><a href="/pragma-bench/sobre/">Sobre</a><a href="/pragma-bench/contato/">Contato</a><a href="/pragma-bench/privacidade/">Privacidade</a><a href="/pragma-bench/rss.xml">RSS</a></nav></div></footer></body></html>

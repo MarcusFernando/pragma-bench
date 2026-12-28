@@ -23,9 +23,9 @@ document.addEventListener('click', (ev) => {
 });
 
 const Bancada = window.Bancada;
-if (!Bancada || !Bancada.liga()) { raiz.classList.add('sem-cena'); hora(720, false); for (const b of $$('.luz')) b.hidden = true; for (const c of $$('[data-fixa]')) { const i = new Image(); i.alt = ''; i.src = c.dataset.fixa; c.replaceWith(i); } return; }
+if (!Bancada || !Bancada.liga()) { raiz.classList.add('sem-cena'); hora(720, false); for (const b of $$('.luz')) b.hidden = true; for (const c of $$('[data-fixa]')) { const i = new Image(); i.alt = ''; i.src = (innerWidth < 1000 && c.dataset.estreita) || c.dataset.fixa; c.replaceWith(i); } return; }
 raiz.classList.add('com-cena');
-const { Quadro, DIA, NOITE, LUAR } = Bancada, C = window.Cenas, { prende, suave } = C.util;
+const { Quadro, DIA, NOITE, LUAR } = Bancada, C = window.Cenas, { prende, suave, vai } = C.util;
 const calmo = matchMedia('(prefers-reduced-motion: reduce)'), direto = new URLSearchParams(location.search).has('direto'), seco = () => calmo.matches || direto;   /* sem passagem: vai direto ao estado final */
 
 /* ---- o laço: só anda enquanto há o que desenhar ---- */
@@ -72,7 +72,7 @@ if (document.fonts) document.fonts.ready.then(() => { for (const a of atores) { 
 /* ---- a capa: o letreiro, a cena do último artigo e a hora, na mesma bancada ---- */
 const capa = $('.capa');
 if (capa) {
-  const L = C.capa, canvas = $('canvas', capa), im = new Image(); im.onload = pede; im.src = canvas.dataset.tex; L.tex = im; L.texQ = [960, 384, 56, 0];
+  const L = (C.capas && C.capas[capa.dataset.historia]) || C.capa, canvas = $('canvas', capa), im = new Image(); im.onload = pede; im.src = canvas.dataset.tex; L.tex = im; L.texQ = [960, 384, 56, 0];
   const q = new Quadro(canvas, L), faixa = $('input', capa), saida = $('output', capa), volta = $('.agora', capa), dica = $('.dica', capa), rs = rotulos($('.rotulos', capa), L.historia.capa), e = q.e;
   let alvo = Luz.min, min = seco() ? alvo : alvo-95, sobe = seco() ? 1 : 0, acende = 1, mouse = null, x = 0, z = 0, alto = 0, cena = [0, 0, 0, 0], lamp = [0, 1, 0];
   const ret = (s) => { const r = $(s, capa).getBoundingClientRect(), p = canvas.parentElement.getBoundingClientRect(); return [r.left-p.left, r.top-p.top, r.width, r.height]; };
@@ -86,7 +86,7 @@ if (capa) {
   const faixaDe = (s) => (p) => { const r = $(s).getBoundingClientRect(); return { left: p.left-40, top: r.top, width: p.width+80, height: r.height }; };   /* o texto fica numa faixa limpa de ponta a ponta, sem recorte em volta dele */
   const chamada = $('.manchete', capa), aoLado = () => chamada.getBoundingClientRect().bottom > $('.cena3d', capa).getBoundingClientRect().top+40;   /* na tela larga o título divide a linha com a cena; na estreita a faixa é dele */
   q.textos = [faixaDe('.capa h1'), faixaDe('.capa .hora'), faixaDe('.topo nav'), (p) => aoLado() ? Bancada.letras(chamada) : faixaDe('.capa .manchete')(p)]; diz();
-  let era = null; ouve((n) => { alvo = Luz.min; if (seco()) min = alvo; if (n !== era) { era = n; Object.assign(q.op, n ? NOITE : DIA, { amb: n ? .02 : .28 }); acende = n && !seco() ? 0 : 1; } diz(); if (q.cssW) pinta(); pede(); });
+  let era = null; ouve((n) => { alvo = Luz.min; if (seco()) min = alvo; if (n !== era) { era = n; Object.assign(q.op, n ? NOITE : DIA, { amb: n ? .02 : .28, ...(n && L.noturno) }); acende = n && !seco() ? 0 : 1; } diz(); if (q.cssW) pinta(); pede(); });
   entra({ q, anda(dt) {
     let m = false; if (sobe < 1) { sobe = Math.min(1, sobe+dt/1.5); m = true; } if (acende < 1) { acende = Math.min(1, acende+dt/1.1); m = true; }
     if (Math.abs(alvo-min) > .4) { min += (alvo-min)*(1-Math.exp(-dt*7)); m = true; } else if (min !== alvo) { min = alvo; m = true; }
@@ -108,7 +108,18 @@ if (capa) {
 
 /* ---- o cartaz que abre o artigo: sempre noite. O mouse empurra o trabalho aceso atrás do muro, e a luz que passa pela vaga gira junto ---- */
 for (const el of $$('.cartaz')) {
-  const cena = C[el.dataset.cena], q = new Quadro($('canvas', el), cena, NOITE); let z = -.85, alvo = z, acende = seco() ? 1 : 0;
+  const cena = C[el.dataset.cena];
+  if (cena.mesa) {   /* a mesa dos copos: a tarde passa, a luz da janela atravessa a mesa e para na hora do registro. O ponteiro devolve as horas */
+    const q = new Quadro($('canvas', el), cena, { ...LUAR, ...cena.sala }), topo = $('.topo'); let t = seco() ? 1 : 0, alvo = cena.hora, hora = alvo;
+    const arruma = () => { q.mede(); if (!q.cssW) return; const p = q.c.parentElement.getBoundingClientRect(), rel = (r) => ({ left: r.left-p.left, top: r.top-p.top, right: r.left-p.left+r.width, bottom: r.top-p.top+r.height }), solto = topo.classList.contains('solto');
+      cena.mesa(q, rel(solto ? { left: p.left, top: p.top, width: p.width, height: 76 } : topo.getBoundingClientRect()), rel(Bancada.letras($('h1', el)))); cena.cartaz(q, t, hora); };
+    arruma();
+    entra({ q, anda(dt) { let m = false; if (t < 1) { t = Math.min(1, t+dt/3.4); m = true; } else if (Math.abs(alvo-hora) > .002) { hora += (alvo-hora)*(1-Math.exp(-dt*5)); m = true; } if (m) cena.cartaz(q, t, hora); return m; }, mudou: arruma });
+    el.addEventListener('pointermove', (ev) => { if (seco() || ev.pointerType !== 'mouse') return; const r = q.c.getBoundingClientRect(); alvo = vai(14.6, 17.7, prende((ev.clientX-r.left)/r.width)); pede(); });
+    el.addEventListener('pointerleave', () => { alvo = cena.hora; pede(); });
+    continue;
+  }
+  const q = new Quadro($('canvas', el), cena, NOITE); let z = -.85, alvo = z, acende = seco() ? 1 : 0;
   const pinta = () => { const f = acende < .16 ? 0 : acende < .3 ? .7 : acende < .42 ? .1 : acende < .5 ? .6 : .6+.8*(acende-.5); cena.cartaz(q, z, f); };
   q.textos = [(p) => { const r = Bancada.letras($('h1', el)); return r && { left: p.left, top: r.top, width: r.left+r.width-p.left, height: r.height }; }, (p) => { const r = $('.topo').getBoundingClientRect(); return { left: p.left-40, top: p.top-40, width: p.width+80, height: r.bottom-p.top+34 }; }];   /* o risco para antes do texto e não volta entre ele e a margem */ q.mede(); pinta();
   entra({ q, anda(dt) { let m = false; if (acende < 1) { acende = Math.min(1, acende+dt/1.3); m = true; } if (Math.abs(alvo-z) > .003) { z += (alvo-z)*(1-Math.exp(-dt*6)); m = true; } if (m) pinta(); return m; }, mudou: pinta });
@@ -120,10 +131,10 @@ for (const el of $$('.cartaz')) {
 for (const el of $$('.cena')) {
   const cena = C[el.dataset.cena], passos = $$('.passo', el), FIM = .985;
   const monta = (quadro) => { const q = new Quadro($('canvas', quadro), cena), v = $('.visor b', quadro), n = $('.visor span', quadro), rs = rotulos($('.rotulos', quadro), cena.rotulos), placar = () => { const r = v.parentElement.getBoundingClientRect(), l = Math.max(r.width, r.height*2.6), esq = getComputedStyle(v.parentElement).textAlign === 'left'; return { left: esq ? r.left : r.right-l, top: r.top, width: l, height: r.height }; }; segueLuz(q);
-    return { q, rs, placar, mostra(s) { const f = cena.em(s, q); q.sujo = true; if (v.textContent !== f.visor) v.textContent = f.visor; if (n.textContent !== f.nota) n.textContent = f.nota; } }; };
+    return { q, rs, placar, sob() { const p = v.parentElement; q.sob = p.offsetTop+p.offsetHeight; }, mostra(s) { const f = cena.em(s, q); q.sujo = true; if (v.textContent !== f.visor) v.textContent = f.visor; if (n.textContent !== f.nota) n.textContent = f.nota; } }; };
   /* tela larga: um desenho fixo ao lado do texto */
   { const t = monta($(':scope > .quadro', el)), coluna = $('.passos', el); let s = 0, k = -1;
-    t.q.textos = [(p) => { const c = coluna.getBoundingClientRect(); return { left: p.left, top: p.top, width: c.right-p.left, height: p.height }; }, t.placar]; const beira = () => { t.q.margem = coluna.getBoundingClientRect().left-el.getBoundingClientRect().left-6; }; t.q.mede(); beira();   /* a sombra para antes da coluna de texto */
+    t.q.textos = cena.limpa ? [] : [(p) => { const c = coluna.getBoundingClientRect(); return { left: p.left, top: p.top, width: c.right-p.left, height: p.height }; }, t.placar]; const beira = () => { t.q.margem = coluna.getBoundingClientRect().left-el.getBoundingClientRect().left-6; }; t.q.mede(); beira();   /* a sombra para antes da coluna de texto */
     const le = () => { const linha = innerHeight*.56; let n = 0; passos.forEach((p, i) => { if (p.getBoundingClientRect().top <= linha) n = i; }); if (n !== k) { k = n; passos.forEach((p, i) => p.classList.toggle('on', i === k)); pede(); } };
     le(); if (seco()) s = k+FIM; t.mostra(s);
     const a = entra({ q: t.q, anda(dt) { const fim = k+FIM, falta = fim-s; if (Math.abs(falta) < 1e-4) return false;
@@ -131,8 +142,8 @@ for (const el of $$('.cena')) {
       t.mostra(s); return true; }, depois() { poe(t.rs, t.q, s); }, mudou() { beira(); esquece(t.rs); le(); if (seco()) s = k+FIM; t.mostra(s); }, chega: le });
     addEventListener('scroll', () => { if (a.q.visivel) le(); }, { passive: true }); }
   /* tela estreita: cada passo ilustrado traz o próprio desenho, que acontece uma vez quando chega */
-  passos.forEach((p, i) => { const quadro = $('.quadro.solto', p); if (!quadro) return; const t = monta(quadro); t.q.margem = parseFloat(getComputedStyle($('.passos', el)).paddingLeft); t.q.textos = [t.placar]; t.q.mede(); let s = seco() ? i+FIM : i+.001, toca = seco(); t.mostra(s); aoVer(quadro, .5, () => { toca = true; });
-    entra({ q: t.q, anda(dt) { if (!toca || s >= i+FIM) return false; s = Math.min(i+FIM, s+dt/cena.dura[i]); t.mostra(s); return true; }, depois() { poe(t.rs, t.q, s); }, mudou() { esquece(t.rs); t.mostra(s); } }); });
+  passos.forEach((p, i) => { const quadro = $('.quadro.solto', p); if (!quadro) return; const t = monta(quadro); t.q.margem = parseFloat(getComputedStyle($('.passos', el)).paddingLeft); t.q.textos = cena.limpa ? [] : [t.placar]; t.q.mede(); t.sob(); let s = seco() ? i+FIM : i+.001, toca = seco(); t.mostra(s); aoVer(quadro, .5, () => { toca = true; });
+    entra({ q: t.q, anda(dt) { if (!toca || s >= i+FIM) return false; s = Math.min(i+FIM, s+dt/cena.dura[i]); t.mostra(s); return true; }, depois() { poe(t.rs, t.q, s); }, mudou() { esquece(t.rs); t.sob(); t.mostra(s); } }); });
 }
 
 /* ---- as placas ---- */
@@ -157,6 +168,18 @@ for (const el of $$('.placa')) {
     } else {   /* passar o ponteiro pela régua devolve a hora: a sombra vai até ele e o contador responde */
       const olha = (ev) => { if (!toca || (s < 1 && !segura)) return; const r = q.c.getBoundingClientRect(), u = ev ? cena.acha(q, ev.clientX-r.left, ev.clientY-r.top) : null; segura = u !== null; el.classList.toggle('mira', segura); s = segura ? u : 1; mostra(); pede(); };
       el.addEventListener('pointermove', olha); el.addEventListener('pointerdown', olha); el.addEventListener('pointerleave', () => olha(null));
+    }
+  } else if (cena.placa) {   /* a história corre uma vez, à vista de quem lê; depois cada copo responde ao toque */
+    const rs = rotulos($('.rotulos', el), cena.rotulos), escura = el.classList.contains('escuro'); let s = seco() ? 1 : 0, toca = seco(), mira = null;
+    q.textos = escura ? [() => visor.parentElement.getBoundingClientRect()] : []; const beira = () => { if (visor) { const v = visor.parentElement, a = v.getBoundingClientRect(), b = visor.getBoundingClientRect(); q.margem = v.offsetLeft; q.sob = v.offsetTop+v.offsetHeight; q.num = v.offsetTop+b.bottom-a.top; } };   /* sob = onde acaba o placar; num = onde acaba só o número */
+    const mostra = () => { const f = cena.em(s, q); q.sujo = true; if (visor && visor.textContent !== f.visor) visor.textContent = f.visor; if (nota && nota.textContent !== f.nota) nota.textContent = f.nota; };
+    if (escura) Object.assign(q.op, LUAR, cena.sala); else segueLuz(q); beira(); q.mede(); mostra(); aoVer(el, .35, () => { toca = true; });
+    entra({ q, anda(dt) { if (!toca || s >= 1) return false; s = Math.min(1, s+dt/cena.dura); mostra(); return true; }, depois() { poe(mira ? [...rs, mira] : rs, q, s); }, mudou() { esquece(rs); beira(); mostra(); } });
+    if (cena.acha) {
+      const [bico] = rotulos($('.rotulos', el), [{ em: [0, 0, 0], h: 22, txt: '' }]); bico.d.classList.add('bico');
+      const olha = (ev) => { const r = q.c.getBoundingClientRect(), n = s >= 1 && ev ? cena.acha(q, ev.clientX-r.left, ev.clientY-r.top, ev.pointerType === 'mouse' ? 0 : .35) : null; if ((n && n.i) === (mira && mira.i)) return;
+        if (n) { bico.d.firstChild.innerHTML = n.txt; bico.em = n.em; bico.l = 0; bico.i = n.i; mira = bico; q.mira = n.i; } else { mira = null; q.mira = undefined; bico.d.classList.remove('on'); bico.on = null; } el.classList.toggle('mira', !!n); mostra(); pede(); };
+      el.addEventListener('pointermove', olha); el.addEventListener('pointerdown', olha); el.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') olha(null); });
     }
   } else if (nome === 'legenda') {
     const vaos = $$('[data-peca]', el), poePecas = () => { const p = q.c.parentElement.getBoundingClientRect(); if (!q.cssW) return; cena.arruma(q, vaos.map((v) => { const r = v.getBoundingClientRect(); return [r.left-p.left+('esq' in v.dataset ? r.height*.205 : r.width*(+v.dataset.x || .5)), r.bottom-p.top-r.height*.13, r.height, +v.dataset.peca]; })); q.sujo = true; };

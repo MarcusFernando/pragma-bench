@@ -101,12 +101,12 @@ void main(){
     vec2 g = vec2(c.x+c.y, c.x-c.y)*.7071/uPasso*3.14159; lim = clamp((.5+.25*(cos(g.x)+cos(g.y)))*.96+.02, .02, .98); }
   bool claro = L>lim*.98+.01 && !(uTela==2 && chao && L<.06);   /* luz quase nenhuma não vira ponto solto */
   vec3 k = claro ? uPapel : uTinta; float al = (claro && chao) ? uFundo : 1.;
-  if(a.a>.5) k = claro ? uCor : uCorS;
+  if(a.a>.5){ k = claro ? uCor : uCorS; al = 1.; }
   if(quem(a)>.5) k = uTela==1 ? uPapel : uTinta;
-  if(m>2.5){} else if(m>1.5){ k = claro ? uCor : uCorS; al = 1.; } else if(m>.5){ k = L>(uTela==1 ? .6 : .5) ? uTinta : uPapel; al = 1.; }   /* na luz a marca é tinta; na sombra, papel. À noite, na meia-luz, ela ganha um filete escuro em volta para se ler em cima da retícula */
+  if(m>2.5){} else if(m>1.5){ k = claro ? uCor : uCorS; al = 1.; } else if(m>.5){ k = a.g*64.>29.5 ? (a.a>.5 || uTela==1 || L>.5 ? uTinta : uRisco) : L>(uTela==1 ? .6 : .5) ? uTinta : uPapel; al = 1.; }   /* na luz a marca é tinta; na sombra, papel. À noite, na meia-luz, ela ganha um filete escuro em volta para se ler em cima da retícula */
   else if(uTela==2 && chao && L<=.5 && max(max(tem(c+ivec2(2,0),T),tem(c-ivec2(2,0),T)),max(tem(c+ivec2(0,2),T),tem(c-ivec2(0,2),T)))>.5){ k = uTinta; al = 1.; }
   vec3 k0 = uTela==1 ? uPapel : uTinta, k1 = k; float al0 = al;
-  if(borda && (a.g*64.>5.5 || max(m,max(max(max(tem(c+ivec2(1,0),T),tem(c-ivec2(1,0),T)),max(tem(c+ivec2(0,1),T),tem(c-ivec2(0,1),T))),max(max(tem(c+ivec2(0,3),T),tem(c-ivec2(0,3),T)),max(tem(c+ivec2(3,1),T),tem(c-ivec2(3,1),T)))))<2.5)){   /* marca 3 apaga o pé do muro, nunca o contorno de uma peça */ float v = max(L, max(max(b.r,d.r),max(e.r,h.r))/.7); k = v<.34 ? (uTela==2 ? mix(uTinta,uRisco,veu(vec2(gl_FragCoord.x,uAlt-gl_FragCoord.y))) : uRisco) : uTinta; if(a.a>.5) k = uTinta; al = 1.; if(some && ((c.x+c.y)&1)==1) k = uPapel;
+  if(borda && (a.g*64.>5.5 || max(m,max(max(max(tem(c+ivec2(1,0),T),tem(c-ivec2(1,0),T)),max(tem(c+ivec2(0,1),T),tem(c-ivec2(0,1),T))),max(max(tem(c+ivec2(0,3),T),tem(c-ivec2(0,3),T)),max(tem(c+ivec2(3,1),T),tem(c-ivec2(3,1),T)))))<2.5)){   /* marca 3 apaga o pé do muro, nunca o contorno de uma peça */ float v = max(L, max(max(b.r,d.r),max(e.r,h.r))/.7); k = v<(a.g*64.>29.5||b.g*64.>29.5||d.g*64.>29.5 ? .62 : .34) ? (uTela==2 ? mix(uTinta,uRisco,veu(vec2(gl_FragCoord.x,uAlt-gl_FragCoord.y))) : uRisco) : uTinta; if(a.a>.5) k = uTinta; al = 1.; if(some && ((c.x+c.y)&1)==1) k = uPapel;
     if(uTela==2 && a.g*64.>11.5 && a.g*64.<13.5 && fc==1.) k = uPapel;   /* à noite o contorno das letras é aceso */
     if(espera){ bool deitada = abs(a.g-d.g)>.004 || abs(a.g-h.g)>.004 || abs(fc-mod(floor(d.b*32.+.5),8.))>.5; if(fract(float(deitada ? c.x : c.y)/9.)<.58) k = uTela==1 ? uTinta : uPapel; else if(quem(a)>.5) k = k0; else { k = k1; al = al0; } } }
   o = vec4(k*al, al);
@@ -133,7 +133,7 @@ function cabe(az, el, pts, [x, y, w, h], ax = .5, ay = .5) {
 const diaDoAno = (a, m, d) => Math.round((Date.UTC(a, m-1, d) - Date.UTC(a, 0, 0))/864e5);
 
 /* um contexto WebGL só, dividido por todos os quadros da página */
-let gl, tela, vao, fbo, gtex, gW = 0, gH = 0, ptinta, paralelo; const progs = new Map();
+let gl, tela, vao, fbo, gtex, gW = 0, gH = 0, ptinta, paralelo, segunda = null, bloco = null; const progs = new Map();
 function prog(fs) {
   const p = gl.createProgram(), sh = [];
   for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); sh.push(x); }
@@ -151,11 +151,11 @@ function liga() {
   tela = document.createElement('canvas');
   gl = tela.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }) || null;
   if (!gl) return false;
-  tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); progs.clear(); gl = null; });
+  tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); progs.clear(); segunda = bloco = null; gl = null; });
   paralelo = gl.getExtension('KHR_parallel_shader_compile');
   vao = gl.createVertexArray(); fbo = gl.createFramebuffer(); gtex = gl.createTexture(); ptinta = prog(TINTA); return true;
 }
-function aquece(cena) { if (liga() && !progs.has(cena.nome)) progs.set(cena.nome, prog(TRACO(cena.glsl))); }
+function aquece(cena) { if (liga() && !progs.has(cena.nome)) progs.set(cena.nome, prog(cena.traco || TRACO(cena.glsl))); }
 function tamanho(w, h) {
   if (w <= gW && h <= gH) return;
   gW = Math.max(gW, w); gH = Math.max(gH, h); tela.width = gW; tela.height = gH;
@@ -163,6 +163,17 @@ function tamanho(w, h) {
   for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
   for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
   gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, gtex, 0);
+}
+/* a segunda folha: só existe quando uma cena pousa sobre outra */
+function folha2() {
+  if (!segunda) segunda = { t: gl.createTexture(), f: gl.createFramebuffer(), w: 0, h: 0 };
+  if (segunda.w === gW && segunda.h === gH) return segunda; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, segunda.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gW, gH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, segunda.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, segunda.t, 0); segunda.w = gW; segunda.h = gH; return segunda;
+}
+/* a lista de peças de uma cena vai num bloco: como uniforme comum, a placa da Intel em OpenGL guarda a primeira lista e ignora as seguintes */
+function lista(p, n) {
+  const k = gl.getUniformBlockIndex(p, 'Lista'); if (!bloco) bloco = gl.createBuffer(); gl.uniformBlockBinding(p, k, 0); gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, bloco); gl.bufferData(gl.UNIFORM_BUFFER, n, gl.DYNAMIC_DRAW);
 }
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n>>16)/255, (n>>8&255)/255, (n&255)/255]; };
 const DIA = { luar: 0, papel: '#e9eae2', tinta: '#101914', risco: '#e9eae2', cor: '#8ee04a', corS: '#2c6a10', fundo: 0, tela: 1, passo: 4, claro: 2.5, amb: .3, lamp: [0, 0, 0, 0], beira: [0, 0], brilho: [.03, .72, 72] };
@@ -206,7 +217,7 @@ class Quadro {
   /* devolve false enquanto a placa de vídeo ainda prepara a cena */
   desenha() {
     if (!this.w || !liga()) return true;
-    aquece(this.cena); const P = progs.get(this.cena.nome); if (!P.ok() || !ptinta.ok()) return false;
+    const S = this.cena.sobre; aquece(this.cena); if (S) aquece(S); const P = progs.get(this.cena.nome), Q = S && progs.get(S.nome); if (!P.ok() || (Q && !Q.ok()) || !ptinta.ok()) return false;
     if (this.cena.tex && !this.cena.tex.complete) return false;
     const o = this.op, v = this.camera(), { w, h } = this, u = P.u, s = 1/this.p; tamanho(w, h);
     gl.bindVertexArray(vao); gl.disable(gl.BLEND); gl.viewport(0, 0, w, h);
@@ -215,12 +226,18 @@ class Quadro {
     gl.uniform3fv(u.uAlvo, v.alvo); gl.uniform3fv(u.uR, v.r); gl.uniform3fv(u.uU, v.u); gl.uniform3fv(u.uC, v.c);
     /* de noite, lâmpada apagada é escuro, não é dia: em zero a conta cairia na luz do sol e o papel inteiro acenderia */
     /* uma bússola só: em todo desenho o norte fica para cima da página, então a mesma hora joga a sombra para o mesmo lado */
-    gl.uniform3fv(u.uSol, o.solto ? o.luz : gira(o.luz, o.az)); gl.uniform1f(u.uAmb, o.amb); gl.uniform1f(u.uMacio, o.macio); if (u.uLiso) gl.uniform1f(u.uLiso, o.liso || 0); gl.uniform1f(u.uClaro, o.claro); gl.uniform4fv(u.uLamp, o.fundo && !o.luar && !(o.lamp[3] > 0) ? [o.lamp[0], o.lamp[1] || 1, o.lamp[2], 1e-4] : o.lamp); gl.uniform2fv(u.uBeira, o.beira); gl.uniform3f(u.uLuz, o.brilho[0], o.brilho[1], o.brilho[2]*s); gl.uniform4fv(u.uVeu, this.veu); if (u.uF) gl.uniform1fv(u.uF, this.f); if (u.uH) gl.uniform4fv(u.uH, this.hist); if (u.uE) gl.uniform1fv(u.uE, this.e); if (u.uN) gl.uniform4fv(u.uN, this.cena.dados);
+    gl.uniform3fv(u.uSol, o.solto ? o.luz : gira(o.luz, o.az)); gl.uniform1f(u.uAmb, o.amb); gl.uniform1f(u.uMacio, o.macio); if (u.uLiso) gl.uniform1f(u.uLiso, o.liso || 0); gl.uniform1f(u.uClaro, o.claro); gl.uniform4fv(u.uLamp, o.fundo && !o.luar && !(o.lamp[3] > 0) ? [o.lamp[0], o.lamp[1] || 1, o.lamp[2], 1e-4] : o.lamp); gl.uniform2fv(u.uBeira, o.beira); gl.uniform3f(u.uLuz, o.brilho[0], o.brilho[1], o.brilho[2]*s); gl.uniform4fv(u.uVeu, this.veu); if (u.uF) gl.uniform1fv(u.uF, this.f); if (u.uH) gl.uniform4fv(u.uH, this.hist); if (u.uE) gl.uniform1fv(u.uE, this.e); if (u.uN) gl.uniform4fv(u.uN, this.n || this.cena.dados);
     if (u.uLuar) { const c = o.poca ? o.poca(this.cssW, this.cssH) : [0, 0, 1, 1], l = typeof o.luar === 'function' ? o.luar(this.cssW) : o.luar; gl.uniform2f(u.uLuar, l === 0 ? 0 : 1, l || 0); gl.uniform4f(u.uPoca, c[0]*s, c[1]*s, c[2]*s, c[3]*s); }
     if (u.uTex) { gl.activeTexture(gl.TEXTURE1); if (!this.cena.gt) { const t = this.cena.gt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.cena.tex); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }
       gl.bindTexture(gl.TEXTURE_2D, this.cena.gt); gl.uniform1i(u.uTex, 1); gl.uniform4fv(u.uTexQ, this.cena.texQ); }
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(ptinta.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, gtex); const t = ptinta.u;
+    if (this.n && !Q) lista(P.p, this.n); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    /* a cena de cima lê a luz que a de baixo mediu e devolve a mesma folha, já com as peças dela. hist = onde ela está pousada: x, z e tamanho */
+    if (Q) {
+      const k = Q.u, [X, Z, H] = this.hist, F = folha2(), c = o.lamp; gl.bindFramebuffer(gl.FRAMEBUFFER, F.f); gl.useProgram(Q.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, gtex); gl.uniform1i(k.uG, 0);
+      gl.uniform2f(k.uTam, w, h); gl.uniform2f(k.uCentro, (v.cx+X*v.esc)*s, (v.cy+Z*v.esc*v.c[1])*s); gl.uniform1f(k.uEsc, v.esc*H*s); gl.uniform3fv(k.uAlvo, [0, 0, 0]); gl.uniform3fv(k.uR, v.r); gl.uniform3fv(k.uU, v.u); gl.uniform3fv(k.uC, v.c); gl.uniform3fv(k.uSol, gira(o.luz, o.az));
+      gl.uniform4f(k.uLamp, (c[0]-X)/H, c[1]/H, (c[2]-Z)/H, c[3]); gl.uniform2f(k.uLuar, o.fundo ? 1 : 0, 0); gl.uniform3f(k.uLuz, 0, 0, o.brilho[2]*s); gl.uniform4fv(k.uVeu, this.veu); gl.uniform1fv(k.uE, this.f); lista(Q.p, this.n); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(ptinta.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, Q ? segunda.t : gtex); const t = ptinta.u;
     gl.uniform1i(t.uG, 0); gl.uniform2f(t.uTam, w, h); gl.uniform1i(t.uTela, o.tela); gl.uniform1f(t.uPasso, o.passo); gl.uniform1f(t.uFundo, o.fundo); gl.uniform1f(t.uRaio, o.brilho[2]*s*.5); gl.uniform1f(t.uAlt, h); gl.uniform1f(t.uApaga, o.apaga || 0); gl.uniform4fv(t.uVeu, this.veu);
     gl.uniform3fv(t.uPapel, hex(o.papel)); gl.uniform3fv(t.uTinta, hex(o.tinta)); gl.uniform3fv(t.uCor, hex(o.cor)); gl.uniform3fv(t.uCorS, hex(o.corS)); gl.uniform3fv(t.uRisco, hex(o.risco));
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);

@@ -117,31 +117,35 @@ const vaga = {
 /* entre colchetes, o que só existe no meio da história: a capa mostra o fim, e a placa de vídeo não precisa preparar o resto */
 const troca = (c) => c.glsl.replace(/\/\*\[\*\/[^]*?\/\*\]\*\//g, '').replace(/\bmapa\(/g, 'mapaH(').replace(/\bmarca\(/g, 'marcaH(').replace(/\bganho\(/g, 'ganhoH(').replace(/\buE\[/g, 'uF[');
 const EL = 46, FUNDO = 1/Math.sin(EL*Math.PI/180);       /* as letras são esticadas no chão para ficarem com a proporção certa vistas daqui */
-const capa = {
-  nome: 'capa', historia: vaga, lar: [0, 0], pronto: [0, 1, 0], op: { topo: 2.6, az: 0, el: EL, macio: 11, amb: .28, passo: 4 },
-  /* E0,E1 = começo de "#pragma"; E2,E3 = começo de "bench"; E4,E5 = centro do cursor; E6 = altura das letras; E7 = altura do cursor; E8 = quanto o cursor está fora do chão
-     uH = onde a cena do artigo está pousada: x, z, tamanho, giro */
-  glsl: `
-  uniform float uF[32]; uniform vec4 uH;
-  ${troca(vaga)}
+/* H = a história que divide o mesmo mapa com as letras; sem ela, só o letreiro */
+const letreiro = (H) => `
+  ${H ? 'uniform float uF[32]; uniform vec4 uH;' : ''}
+  ${H ? troca(H) : ''}
   float letra(vec2 q, int k){ vec2 px = vec2(60.+q.x*100., 264.+q.y*100./${FUNDO.toFixed(4)}), uv = px/uTexQ.xy, c = clamp(uv,.002,.998);
     float s = textureLod(uTex,c,0.)[k]; return ((s-.5)*2.*uTexQ.z + length((uv-c)*uTexQ.xy))/100.; }
   float ergue(float d, float y, float h){ vec2 w = vec2(d, abs(y-h*.5)-h*.5); return min(max(w.x,w.y),0.)+length(max(w,0.)); }
   vec2 linha(vec2 r, vec3 p, vec2 o, int k, float id){ float b = max(p.y-uE[6], abs(p.z-o.y+${(.52*FUNDO).toFixed(4)})-${(1.05*FUNDO).toFixed(4)});
     return une(r, b>.3 ? vec2(b, 0.) : vec2(ergue(letra(p.xz-o,k), p.y, uE[6]), id)); }
-  vec3 la(vec3 p){ vec3 d = (p-vec3(uH.x,0.,uH.y))/uH.z; float c = cos(uH.w), s = sin(uH.w); return vec3(c*d.x+s*d.z, d.y, c*d.z-s*d.x); }
+  ${H ? 'vec3 la(vec3 p){ vec3 d = (p-vec3(uH.x,0.,uH.y))/uH.z; float c = cos(uH.w), s = sin(uH.w); return vec3(c*d.x+s*d.z, d.y, c*d.z-s*d.x); }' : ''}
   vec2 mapa(vec3 p){
     vec2 r = linha(vec2(1e3,0.), p, vec2(uE[0],uE[1]), 0, 12.); r = linha(r, p, vec2(uE[2],uE[3]), 1, 13.);
     if(!gLamp) r = une(r, vec2(caixa(p-vec3(uE[4],uE[8]+uE[7]*.5,uE[5]), vec3(.45,uE[7]*.5,${(1.024*FUNDO).toFixed(4)})), 22.));
-    r.x *= .92; if(uH.z<=0.) return r;
-    vec3 q = la(p); float b = caixa(q-vec3(-1.9,1.3,-1.2), vec3(6.3,1.32,4.7)); vec2 h = b>.5 ? vec2(b, 0.) : mapaH(q); h.x *= uH.z; return une(r, h); }
-  float ganho(vec3 p){ return uH.z<=0. ? 1. : ganhoH(la(p)); }
-  float marca(vec3 p){ return uH.z<=0. ? 0. : marcaH(la(p)); }`,
+    r.x *= .92; ${H ? `if(uH.z<=0.) return r;
+    vec3 q = la(p); float b = caixa(q-vec3(-1.9,1.3,-1.2), vec3(6.3,1.32,4.7)); vec2 h = b>.5 ? vec2(b, 0.) : mapaH(q); h.x *= uH.z; return une(r, h);` : 'return r;'} }
+  ${H ? `float ganho(vec3 p){ return uH.z<=0. ? 1. : ganhoH(la(p)); }
+  float marca(vec3 p){ return uH.z<=0. ? 0. : marcaH(la(p)); }` : 'float marca(vec3 p){ return 0.; }'}`;
+const capa = {
+  nome: 'capa', historia: vaga, lar: [0, 0], pronto: [0, 1, 0], op: { topo: 2.6, az: 0, el: EL, macio: 11, amb: .28, passo: 4 },
+  /* E0,E1 = começo de "#pragma"; E2,E3 = começo de "bench"; E4,E5 = centro do cursor; E6 = altura das letras; E7 = altura do cursor; E8 = quanto o cursor está fora do chão
+     uH = onde a cena do artigo está pousada: x, z, tamanho, giro */
+  glsl: letreiro(vaga),
   /* o letreiro ocupa o retângulo da marca e a cena ocupa o retângulo dela; quem manda no lugar é a página */
+  letras(q, marca) {
+    const e = q.e, dois = marca[2] < 620, larg = dois ? 8.42 : 15.97, x0 = dois ? -4.2 : -8.3; e[0] = x0; e[1] = 0; e[2] = dois ? x0 : .55; e[3] = dois ? 2.45*FUNDO : 0; this.lar = [e[2]+6.67, e[3]-.55*FUNDO];
+    const esc = marca[2]/larg, cx = marca[0]-x0*esc, cy = marca[1]+2.33*esc; q.op.enquadra = () => ({ px: 1, esc, cx, cy }); return { esc, cx, cy };
+  },
   arruma(q, marca, cena) {
-    const e = q.e, dois = marca[2] < 620, r = Math.PI/180, se = Math.sin(EL*r), ce = Math.cos(EL*r), H = this.historia, larg = dois ? 8.42 : 15.97, x0 = dois ? -4.2 : -8.3;
-    e[0] = x0; e[1] = 0; e[2] = dois ? x0 : .55; e[3] = dois ? 2.45*FUNDO : 0; this.lar = [e[2]+6.67, e[3]-.55*FUNDO];
-    const esc = marca[2]/larg, cx = marca[0]-x0*esc, cy = marca[1]+2.33*esc; q.op.enquadra = () => ({ px: 1, esc, cx, cy });
+    const r = Math.PI/180, se = Math.sin(EL*r), ce = Math.cos(EL*r), H = this.historia, { esc, cx, cy } = this.letras(q, marca);
     const f = { e: q.f, op: { ...H.op }, cssW: q.cssW }, v = cabe(H.op.az, EL, H.retrato(f), cena), ca = Math.cos(H.op.az*r), sa = Math.sin(H.op.az*r); this.h = v.esc/esc;
     q.hist.set([(v.cx-cx)/esc, (v.cy-cy)/(esc*se), this.h, H.op.az*r]);
     /* o trabalho entregue, visto da bancada: é a lâmpada da noite */
@@ -325,5 +329,5 @@ const encaixe = {
   em(t, q) { const a = suave(mede(t,0,.55)), b = suave(mede(t,.45,1)); q.e[0] = .24*(1-a); q.e[1] = vai(.82, .95, a); q.e[2] = .52*(1-b); q.e[3] = .1*(1-a);
     const { az, el } = q.op, pts = [...bloco([-.24,.24], [0,1.9], [-.5,.5]), [-.72,0,.55], [-.72,0,-.4], [1.5,0,-.9]]; q.op.enquadra = (w, h) => cabe(az, el, pts, w >= 1000 ? [w*.55, h*.17, w*.38, h*.66] : [w*.14, h*.07, w*.72, h*.84], .5, .5); }
 };
-window.Cenas = { capa, vaga, recusas, pacotes, sombra, legenda, encaixe, util: { prende, mede, suave, vai, seg, relogio, bloco, cabe, VOLTA } };
+window.Cenas = { capa, letreiro, EL, vaga, recusas, pacotes, sombra, legenda, encaixe, util: { prende, mede, suave, vai, seg, relogio, bloco, cabe, VOLTA } };
 })();

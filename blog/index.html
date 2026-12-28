@@ -10,7 +10,88 @@
 const dia=Math.round((Date.UTC(p.year,p.month-1,p.day)-Date.UTC(p.year,0,0))/864e5),agora=p.hour%24*60+p.minute,B=2*Math.PI*(dia-81)/364,la=-15.79*r,de=-23.44*r*Math.cos(2*Math.PI*(dia+10)/365),eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
 const noite=m=>Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos((m/60+(4*(-47.88+45)+eq)/60-12)*15*r)<=.055;
 let g=null;try{g=sessionStorage.getItem('hora')}catch{}const u=new URLSearchParams(location.search).get('hora'),min=+(u??g??agora);document.documentElement.dataset.luz=noite(min)?'noite':'dia';window.Luz={dia,agora:u===null?agora:+u,min,noite}})();
-</script><script defer src="/pragma-bench/cena/bancada.js"></script><script defer src="/pragma-bench/cena/cenas.js"></script><script defer src="/pragma-bench/cena/palco.js"></script><link rel="stylesheet" href="/pragma-bench/_astro/Base.CPrkEFpm.css"></head><body><a class="pular" href="#conteudo">Ir para o texto</a><header class="topo"><a class="marca" href="/pragma-bench/" aria-label="Pragma Bench, início">#pragma bench<i></i></a><nav aria-label="Principal"><a href="/pragma-bench/blog/" aria-current="page">Artigos</a><a href="/pragma-bench/sobre/">Sobre</a><a href="/pragma-bench/contato/">Contato</a><button type="button" class="luz" hidden></button></nav></header><main id="conteudo"><section class="pagina"><h1>Artigos</h1><ul class="lista"><li><div class="placa" data-cena="vaga" data-avesso aria-hidden="true"><div class="bancada"><canvas></canvas></div></div><div><h2><a href="/pragma-bench/blog/doze-tentativas-nenhum-trabalho/">Doze tentativas, nenhum trabalho</a></h2><p class="sub">Dois tropeços medidos num dia de agentes</p><p class="resumo">Um limite de uma sessão derrubou 12 execuções. O trabalho saiu por outro caminho em 148 segundos e esperou mais de seis horas até alguém fechar a tarefa. No mesmo dia, 28 avisos de segurança no npm.</p><p class="meta"><a class="ler" href="/pragma-bench/blog/doze-tentativas-nenhum-trabalho/" tabindex="-1" aria-hidden="true">Ler o artigo, 7 min</a> <span>22 de dezembro de 2026</span></p></div><div class="numeros"><h3>Os números deste artigo. Cada um abre o registro de onde saiu.</h3><ul><li><button type="button" class="prova" popovertarget="n-doze-tentati-quedas">12 quedas</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-subagente">148 segundos</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-espera">6 horas e 18 minutos</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-recusas">612 recusas por falta de vaga</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-avisos">28 avisos em 8 pacotes</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-hoje">4 pacotes, 13 dias depois</button></li></ul></div><div popover class="registro" id="n-doze-tentati-quedas">
+</script><script defer src="/pragma-bench/cena/bancada.js"></script><script defer src="/pragma-bench/cena/cenas.js"></script><script defer src="/pragma-bench/cena/semana.js"></script><script defer src="/pragma-bench/cena/copos.js"></script><script defer src="/pragma-bench/cena/palco.js"></script><link rel="stylesheet" href="/pragma-bench/_astro/Base.BMHobg7X.css"></head><body><a class="pular" href="#conteudo">Ir para o texto</a><header class="topo"><a class="marca" href="/pragma-bench/" aria-label="Pragma Bench, início">#pragma bench<i></i></a><nav aria-label="Principal"><a href="/pragma-bench/blog/" aria-current="page">Artigos</a><a href="/pragma-bench/sobre/">Sobre</a><a href="/pragma-bench/contato/">Contato</a><button type="button" class="luz" hidden></button></nav></header><main id="conteudo"><section class="pagina"><h1>Artigos</h1><ul class="lista"><li><div class="placa" data-cena="vazia" data-avesso aria-hidden="true"><div class="bancada"><canvas></canvas></div></div><div><h2 class="longo"><a href="/pragma-bench/blog/a-semana-acabou-antes/"><span>A semana acabou </span><span>e nenhuma janela </span><span>de 5 horas encheu </span></a></h2><p class="resumo">Lemos o medidor da nossa assinatura do Claude a cada meia hora, de agosto a dezembro. Uma janela cheia custava 9% da semana e passou a custar 13%.</p><p class="meta"><a class="ler" href="/pragma-bench/blog/a-semana-acabou-antes/" tabindex="-1" aria-hidden="true">Ler o artigo, 4 min</a> <span>28 de dezembro de 2026</span></p></div><div class="numeros"><h3>Os números deste artigo. Cada um abre o registro de onde saiu.</h3><ul><li><button type="button" class="prova" popovertarget="n-a-semana-aca-semana">27 janelas numa semana</button></li><li><button type="button" class="prova" popovertarget="n-a-semana-aca-cem">100% às 17h de sexta</button></li><li><button type="button" class="prova" popovertarget="n-a-semana-aca-leituras">1.318 leituras</button></li><li><button type="button" class="prova" popovertarget="n-a-semana-aca-epocas">10,9, depois 9,7, depois 7,7</button></li><li><button type="button" class="prova" popovertarget="n-a-semana-aca-faixa">De 9,5% a 15,4%</button></li></ul></div><div popover class="registro" id="n-a-semana-aca-semana">
+<p class="anda"><span><b>Registro</b> 1 de 5</span><button type="button" data-vai="anterior" disabled>anterior</button><button type="button" data-vai="próximo" popovertarget="n-a-semana-aca-cem">próximo</button></p>
+<h3>27 janelas numa semana</h3>
+<p>O nosso registro do medidor da assinatura, na semana que renovou em 25 de dezembro às 20h. De cada janela, a leitura mais alta e quanto a semana marcava na última. Horário de Brasília.</p>
+<pre>abriu às      janela  semana
+18/12 17:10    <mark>78%</mark>      9%
+18/12 22:10    68%     18%
+19/12 07:00    13%     20%
+19/12 15:10     5%     20%
+20/12 02:10     0%     20%
+20/12 07:10     4%     21%
+21/12 02:10     0%     21%
+21/12 07:10    46%     27%
+21/12 12:10    17%     30%
+21/12 17:20     5%     30%
+21/12 22:40     1%     30%
+22/12 07:00    18%     33%
+22/12 12:00    24%     36%
+22/12 17:00    32%     41%
+22/12 22:00    43%     47%
+23/12 03:00    32%     51%
+23/12 08:00    32%     56%
+23/12 13:00    45%     62%
+23/12 18:00    40%     68%
+24/12 02:10     0%     68%
+24/12 07:10    60%     76%
+24/12 12:10    43%     82%
+24/12 17:10    77%     92%
+24/12 22:10    27%     96%
+25/12 03:10    15%     98%
+25/12 09:00    16%     99%
+25/12 14:00     9%    100%</pre>
+<p class="conta">a mais alta das 27 = <b>78%</b></p>
+<button type="button" popovertarget="n-a-semana-aca-semana" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-a-semana-aca-cem">
+<p class="anda"><span><b>Registro</b> 2 de 5</span><button type="button" data-vai="anterior" popovertarget="n-a-semana-aca-semana">anterior</button><button type="button" data-vai="próximo" popovertarget="n-a-semana-aca-leituras">próximo</button></p>
+<h3>100% às 17h de sexta</h3>
+<p>As leituras em volta da primeira que marcou 100%. O programa lê a cada meia hora, então o limite pode ter batido entre uma leitura e outra.</p>
+<pre>lido às       janela  semana
+25/12 14:30     3%     99%
+25/12 15:00     5%     99%
+25/12 15:30     6%     99%
+25/12 16:30     7%     99%
+25/12 17:00     9%    <mark>100%</mark>
+25/12 17:30     9%    100%
+25/12 18:30     9%    100%</pre>
+<p class="conta">primeira leitura em 100%: <b>25/12 17:00</b></p>
+<button type="button" popovertarget="n-a-semana-aca-cem" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-a-semana-aca-leituras">
+<p class="anda"><span><b>Registro</b> 3 de 5</span><button type="button" data-vai="anterior" popovertarget="n-a-semana-aca-cem">anterior</button><button type="button" data-vai="próximo" popovertarget="n-a-semana-aca-epocas">próximo</button></p>
+<h3>1.318 leituras</h3>
+<p>Só as leituras feitas com uma janela aberta, em que os dois medidores vieram com número. Cada janela conta no mês em que renovou. Agosto começa no dia 28 e dezembro para no dia 25, às 20h.</p>
+<pre>                 leituras  janelas
+agosto desde 28        40        9
+setembro              148       53
+outubro                62       27
+novembro              422       67
+dezembro até 25       646       79</pre>
+<p class="conta">40 + 148 + 62 + 422 + 646 = <b>1.318 leituras</b><br>9 + 53 + 27 + 67 + 79 = <b>235 janelas</b></p>
+<button type="button" popovertarget="n-a-semana-aca-leituras" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-a-semana-aca-epocas">
+<p class="anda"><span><b>Registro</b> 4 de 5</span><button type="button" data-vai="anterior" popovertarget="n-a-semana-aca-leituras">anterior</button><button type="button" data-vai="próximo" popovertarget="n-a-semana-aca-faixa">próximo</button></p>
+<h3>10,9, depois 9,7, depois 7,7</h3>
+<p>Só as janelas em que o medidor subiu 20 pontos ou mais. Somamos, por período, quantos pontos elas subiram e quantos pontos a semana subiu junto. Cada período vai da abertura da primeira janela da conta ao fim da última.</p>
+<pre>período        janelas  subiram  semana
+28/08 a 16/09       18    1.127     103
+31/10 a 27/11       31    1.245     129
+27/11 a 25/12       40    1.835     238</pre>
+<p class="conta">28/08 a 16/09: 103 ÷ 1.127 = <b>9,1%</b>; 1.127 ÷ 103 = <b>10,9</b><br>31/10 a 27/11: 129 ÷ 1.245 = <b>10,4%</b>; 1.245 ÷ 129 = <b>9,7</b><br>27/11 a 25/12: 238 ÷ 1.835 = <b>13,0%</b>; 1.835 ÷ 238 = <b>7,7</b></p>
+<button type="button" popovertarget="n-a-semana-aca-epocas" popovertargetaction="hide">fechar</button>
+</div><div popover class="registro" id="n-a-semana-aca-faixa">
+<p class="anda"><span><b>Registro</b> 5 de 5</span><button type="button" data-vai="anterior" popovertarget="n-a-semana-aca-epocas">anterior</button><button type="button" data-vai="próximo" disabled>próximo</button></p>
+<h3>De 9,5% a 15,4%</h3>
+<p>As 40 janelas de 27 de novembro a 25 de dezembro, uma por uma e em ordem: o que a semana subiu dividido pelo que a janela subiu, em %.</p>
+<pre> <mark>9,5</mark>  10,3  10,8  11,1  11,1  11,4  11,4  11,6
+11,8  12,1  12,2  12,2  12,5  12,5  12,5  12,7
+12,9  13,2  13,2  13,3  13,3  13,3  13,4  13,6
+13,6  13,6  13,8  13,8  13,8  13,9  13,9  14,3
+14,8  14,8  14,8  14,8  14,8  15,0  15,0  <mark>15,4</mark></pre>
+<p class="conta">a mais barata <b>9,5%</b>, a mais cara <b>15,4%</b>, a soma das 40 dá <b>13,0%</b></p>
+<button type="button" popovertarget="n-a-semana-aca-faixa" popovertargetaction="hide">fechar</button>
+</div></li><li><div class="placa" data-cena="vaga" data-avesso aria-hidden="true"><div class="bancada"><canvas></canvas></div></div><div><h2><a href="/pragma-bench/blog/doze-tentativas-nenhum-trabalho/">Doze tentativas, nenhum trabalho</a></h2><p class="sub">Dois tropeços medidos num dia de agentes</p><p class="resumo">Um limite de uma sessão derrubou 12 execuções. O trabalho saiu por outro caminho em 148 segundos e esperou mais de seis horas até alguém fechar a tarefa. No mesmo dia, 28 avisos de segurança no npm.</p><p class="meta"><a class="ler" href="/pragma-bench/blog/doze-tentativas-nenhum-trabalho/" tabindex="-1" aria-hidden="true">Ler o artigo, 7 min</a> <span>22 de dezembro de 2026</span></p></div><div class="numeros"><h3>Os números deste artigo. Cada um abre o registro de onde saiu.</h3><ul><li><button type="button" class="prova" popovertarget="n-doze-tentati-quedas">12 quedas</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-subagente">148 segundos</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-espera">6 horas e 18 minutos</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-recusas">612 recusas por falta de vaga</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-avisos">28 avisos em 8 pacotes</button></li><li><button type="button" class="prova" popovertarget="n-doze-tentati-hoje">4 pacotes, 13 dias depois</button></li></ul></div><div popover class="registro" id="n-doze-tentati-quedas">
 <p class="anda"><span><b>Registro</b> 1 de 6</span><button type="button" data-vai="anterior" disabled>anterior</button><button type="button" data-vai="próximo" popovertarget="n-doze-tentati-subagente">próximo</button></p>
 <h3>12 quedas</h3>
 <p>Tabela de execuções do quadro, filtrada por este card, em 9 de dezembro. Horário de Brasília. Número do processo omitido.</p>

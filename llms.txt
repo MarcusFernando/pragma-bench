@@ -3,6 +3,7 @@
 > Diário de construção do ECO, um sistema pessoal de agentes de IA. O que deu errado, com os números.
 
 ## Artigos
+- [A semana acabou e nenhuma janela de 5 horas encheu](https://marcusfernando.github.io/pragma-bench/blog/a-semana-acabou-antes/): Lemos o medidor da nossa assinatura do Claude a cada meia hora, de agosto a dezembro. Uma janela cheia custava 9% da semana e passou a custar 13%.
 - [Doze tentativas, nenhum trabalho: dois tropeços medidos num dia de agentes](https://marcusfernando.github.io/pragma-bench/blog/doze-tentativas-nenhum-trabalho/): Um limite de uma sessão derrubou 12 execuções. O trabalho saiu por outro caminho em 148 segundos e esperou mais de seis horas até alguém fechar a tarefa. No mesmo dia, 28 avisos de segurança no npm.
 
 ## Sobre
